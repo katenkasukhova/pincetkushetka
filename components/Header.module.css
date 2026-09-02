@@ -1,0 +1,45 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 68px;
+  border-bottom: 1px solid transparent;
+  background: rgba(250, 248, 242, .96);
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+
+.scrolled { border-color: #D7D0C1; background: rgba(250, 248, 242, .99); }
+.inner { display: flex; align-items: center; gap: 24px; max-width: var(--container-max); min-height: 68px; margin: 0 auto; padding: 0 var(--page-gutter); }
+.brand { display: flex; align-self: stretch; align-items: flex-start; justify-content: center; flex: 0 0 220px; flex-direction: column; width: 220px; color: #302E2B; line-height: 1; text-decoration: none; }
+.brandTitle { font: 400 25px/27px 'Cormorant Garamond', Georgia, 'Times New Roman', serif; letter-spacing: .01em; white-space: nowrap; }
+.brandTitle span { color: #786B4D; }
+.brandSubtitle { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 2px; color: #716D64; font: 400 9px/12px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: lowercase; white-space: nowrap; }
+.brandSubtitle i { width: 28px; border-top: 1px solid #D7D0C1; }
+.desktopNav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-left: auto; }
+.desktopNav a { color: #302E2B; font: 400 13px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.desktopNav a:hover { color: #786B4D; }
+.desktopNav a:focus-visible, .brand:focus-visible, .booking:focus-visible, .menuButton:focus-visible, .mobileNav a:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
+.booking { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-left: 8px; padding: 0 16px; border-radius: 2px; background: #302E2B; color: #FAF8F2; font: 400 13px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.booking:hover { opacity: .92; }
+.menuButton { display: none; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 0; background: transparent; color: #302E2B; cursor: pointer; }
+.menuButton span { display: block; width: 20px; border-top: 1px solid currentColor; }
+.mobileNav { display: none; }
+
+@media (max-width: 767px) {
+  .header { min-height: 64px; }
+  .inner { min-height: 64px; padding: 0 var(--page-gutter); }
+  .brand { flex-basis: 190px; width: 190px; }
+  .brandTitle { font-size: 21px; line-height: 23px; }
+  .brandSubtitle { gap: 5px; margin-top: 1px; font-size: 8px; line-height: 11px; }
+  .brandSubtitle i { width: 20px; }
+  .desktopNav, .booking { display: none; }
+  .menuButton { display: inline-flex; }
+  .mobileNav { display: grid; gap: 4px; padding: 12px var(--page-gutter) 20px; border-top: 1px solid #D7D0C1; background: #FAF8F2; }
+  .mobileNav a { display: flex; align-items: center; min-height: 44px; color: #302E2B; font: 400 16px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+  .mobileNav a:hover { color: #786B4D; }
+  .mobileNav .mobileBooking { justify-content: center; margin-top: 8px; border: 1px solid #302E2B; border-radius: 2px; color: #302E2B; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header { transition-duration: 0ms; }
+}

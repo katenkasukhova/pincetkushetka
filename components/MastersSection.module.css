@@ -1,0 +1,49 @@
+.masters { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); grid-auto-rows: 160px; column-gap: var(--grid-gap); row-gap: 24px; }
+.master { position: relative; grid-column: span 3; }
+.detailsTrigger { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; width: 100%; padding: 0; border: 0; background: transparent; color: #302E2B; text-align: left; font: inherit; cursor: pointer; }
+.masterPhoto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
+.masterPhoto img, .dialogPhoto img { object-fit: cover; }
+.masterInfo { min-width: 0; padding-top: 4px; }
+.masterMark { display: block; width: 6px; height: 6px; margin-bottom: 6px; background: #9A8C69; transform: rotate(45deg); }
+.masterInfo h3, .dialogContent h3 { margin: 0; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 400; }
+.masterInfo h3 { font-size: 26px; line-height: 28px; }
+.specialization { margin: 4px 0 0; color: #716D64; font-size: 13px; line-height: 16px; }
+.masterServices { display: grid; gap: 1px; margin-top: 7px; color: #716D64; font: 400 12px/16px Manrope, Inter, system-ui, sans-serif; }
+.detailsLabel, .bookingLink { color: #786B4D; font: 400 13px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.detailsLabel { display: inline-block; margin-top: 4px; }
+.bookingLink { position: absolute; top: 136px; left: 122px; }
+.detailsTrigger:hover .detailsLabel, .bookingLink:hover { color: #786B4D; }
+.detailsTrigger:focus-visible, .bookingLink:focus-visible, .closeButton:focus-visible, .dialogBooking:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
+
+.overlay { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: rgba(48, 46, 43, .24); }
+.dialog { position: relative; display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 32px; width: min(100%, 680px); max-height: min(720px, calc(100vh - 48px)); padding: 32px; overflow-y: auto; background: #FAF8F2; border: 1px solid #D7D0C1; border-radius: 4px; }
+.closeButton { position: absolute; top: 16px; right: 16px; display: grid; width: 36px; height: 36px; padding: 0; border: 0; background: transparent; color: #302E2B; place-items: center; font: 400 30px/1 Georgia, serif; cursor: pointer; }
+.dialogPhoto { position: relative; align-self: start; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
+.dialogContent { min-width: 0; padding-right: 28px; }
+.dialogRole { margin: 0 0 12px; color: #786B4D; font: 600 12px/16px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.dialogContent h3 { font-size: 42px; line-height: 44px; }
+.servicesLabel { margin: 28px 0 10px; color: #716D64; font: 600 12px/16px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.dialogContent ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dialogContent li { padding-left: 16px; line-height: 24px; }
+.dialogContent li::before { display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px -16px; background: #9A8C69; content: ''; transform: rotate(45deg); }
+.dialogBooking { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 28px; padding: 0 16px; border-radius: 2px; background: #302E2B; color: #FAF8F2; font: 400 14px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.dialogBooking:hover { opacity: .92; }
+
+@media (max-width: 1023px) {
+  .master { grid-column: span 6; }
+}
+
+@media (max-width: 767px) {
+  .masters { grid-auto-rows: auto; gap: 24px var(--grid-gap); }
+  .master { grid-column: 1 / -1; min-height: 150px; }
+  .detailsTrigger { grid-template-columns: 96px minmax(0, 1fr); }
+  .masterMark { display: none; }
+  .bookingLink { top: 126px; left: 110px; }
+  .overlay { align-items: end; padding: 12px; }
+  .dialog { grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 20px; width: 100%; max-height: calc(100vh - 24px); padding: 24px 20px; }
+  .dialogContent { padding-right: 24px; }
+  .dialogContent h3 { font-size: 34px; line-height: 38px; }
+  .servicesLabel { margin-top: 20px; }
+  .dialogContent li { font-size: 14px; line-height: 21px; }
+  .dialogBooking { width: 100%; margin-top: 20px; }
+}
