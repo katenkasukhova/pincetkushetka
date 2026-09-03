@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
+import { Sparkle } from './Sparkle';
 import styles from './MastersSection.module.css';
 
 type Master = {
@@ -14,6 +15,15 @@ type Master = {
   bookingUrl: string;
 };
 
+const specializationLabels: Record<string, string> = {
+  'BROW MASTER': 'Мастер по бровям',
+  'EXPRESS MASTER': 'Мастер по ресницам',
+  'LAMI MASTER': 'Мастер по ламинированию',
+  'PERMANENT MASTER': 'Мастер перманентного макияжа',
+};
+
+const getSpecializationLabel = (specialization: string) => specializationLabels[specialization] ?? specialization;
+
 export function MastersSection({ masters }: { masters: Master[] }) {
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -21,6 +31,12 @@ export function MastersSection({ masters }: { masters: Master[] }) {
   const lastTriggerRef = useRef<HTMLButtonElement>(null);
 
   const closeModal = () => setSelectedMaster(null);
+  const orderedMasters = [...masters].sort((left, right) => left.name.localeCompare(right.name, 'ru'));
+
+  const openMaster = (master: Master, trigger: HTMLButtonElement) => {
+    lastTriggerRef.current = trigger;
+    setSelectedMaster(master);
+  };
 
   useEffect(() => {
     if (!selectedMaster) return undefined;
@@ -59,29 +75,18 @@ export function MastersSection({ masters }: { masters: Master[] }) {
 
   return (
     <div className={styles.masters}>
-      {masters.map((master) => (
+      {orderedMasters.map((master) => (
         <article className={styles.master} key={master.id}>
-          <button
-            className={styles.detailsTrigger}
-            type="button"
-            aria-label={`Подробнее о ${master.name}`}
-            onClick={(event) => {
-              lastTriggerRef.current = event.currentTarget;
-              setSelectedMaster(master);
-            }}
-          >
+          <div className={styles.masterContent}>
             <div className={styles.masterPhoto}>
               <Image fill src={`/${master.photo}`} alt={`Мастер ${master.name}`} sizes="(max-width: 767px) 96px, 108px" />
             </div>
             <div className={styles.masterInfo}>
-              <span className={styles.masterMark} aria-hidden="true" />
-              <h3>{master.name}</h3>
-              <p className={styles.specialization}>{master.specialization}</p>
-              <span className={styles.masterServices}>{master.keyServices.slice(0, 2).map((service) => <span key={service}>{service}</span>)}</span>
-              <span className={styles.detailsLabel}>Подробнее <span aria-hidden="true">→</span></span>
+              <div className={styles.nameRow}><span className={styles.nameSparkle}><Sparkle /></span><h3>{master.name}</h3></div>
+              <p className={styles.specialization}>{getSpecializationLabel(master.specialization)}</p>
+              <button className={styles.detailsLabel} type="button" aria-label={`Подробнее о ${master.name}`} onClick={(event) => openMaster(master, event.currentTarget)}>Подробнее</button>
             </div>
-          </button>
-          <a className={styles.bookingLink} href={master.bookingUrl}>Записаться <span aria-hidden="true">→</span></a>
+          </div>
         </article>
       ))}
 
@@ -93,7 +98,7 @@ export function MastersSection({ masters }: { masters: Master[] }) {
               <Image fill src={`/${selectedMaster.photo}`} alt={`Мастер ${selectedMaster.name}`} sizes="(max-width: 767px) 160px, 220px" />
             </div>
             <div className={styles.dialogContent}>
-              <p className={styles.dialogRole}>{selectedMaster.specialization}</p>
+              <p className={styles.dialogRole}>{getSpecializationLabel(selectedMaster.specialization)}</p>
               <h3 id={`master-dialog-title-${selectedMaster.id}`}>{selectedMaster.name}</h3>
               <p className={styles.servicesLabel}>Основные услуги</p>
               <ul>{selectedMaster.keyServices.map((service) => <li key={service}>{service}</li>)}</ul>

@@ -19,8 +19,8 @@
 .desktopNav a { color: #302E2B; font: 400 13px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
 .desktopNav a:hover { color: #786B4D; }
 .desktopNav a:focus-visible, .brand:focus-visible, .booking:focus-visible, .menuButton:focus-visible, .mobileNav a:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
-.booking { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-left: 8px; padding: 0 16px; border-radius: 2px; background: #302E2B; color: #FAF8F2; font: 400 13px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
-.booking:hover { opacity: .92; }
+.booking { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-left: 8px; padding: 0 16px; border-radius: 20px; background: #9A8C69; color: #FAF8F2; font: 400 13px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.booking:hover { background: #887B5D; }
 .menuButton { display: none; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 0; background: transparent; color: #302E2B; cursor: pointer; }
 .menuButton span { display: block; width: 20px; border-top: 1px solid currentColor; }
 .mobileNav { display: none; }
@@ -37,7 +37,7 @@
   .mobileNav { display: grid; gap: 4px; padding: 12px var(--page-gutter) 20px; border-top: 1px solid #D7D0C1; background: #FAF8F2; }
   .mobileNav a { display: flex; align-items: center; min-height: 44px; color: #302E2B; font: 400 16px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
   .mobileNav a:hover { color: #786B4D; }
-  .mobileNav .mobileBooking { justify-content: center; margin-top: 8px; border: 1px solid #302E2B; border-radius: 2px; color: #302E2B; }
+  .mobileNav .mobileBooking { justify-content: center; margin-top: 8px; border: 1px solid #9A8C69; border-radius: 20px; background: #9A8C69; color: #FAF8F2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

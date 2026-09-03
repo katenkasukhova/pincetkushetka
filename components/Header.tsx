@@ -4,10 +4,12 @@ import { useEffect, useState } from 'react';
 import styles from './Header.module.css';
 
 const links = [
-  { href: '#services', label: 'Услуги' },
+  { href: '#prices', label: 'Цены' },
   { href: '#promotions', label: 'Акции' },
-  { href: '#masters', label: 'Мастера' },
   { href: '#reviews', label: 'Отзывы' },
+  { href: '#masters', label: 'Мастера' },
+  { href: '#why-us', label: 'Почему мы' },
+  { href: '#faq', label: 'Частые вопросы' },
   { href: '#contacts', label: 'Контакты' },
 ];
 

@@ -1,0 +1,34 @@
+.carousel { min-width: 0; }
+.viewport { position: relative; margin: 0 48px; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, calc((100% - 48px) / 2.65)); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; padding: 1px; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline: 2px solid #786B4D; outline-offset: 4px; }
+.card { display: flex; min-height: 286px; flex-direction: column; padding: 28px; border: 1px solid #9A8C69; border-radius: 20px; background: #F3EFE7; scroll-snap-align: start; scroll-snap-stop: always; }
+.card blockquote { margin: 0; color: #40382D; font: 400 24px/31px 'Cormorant Garamond', Georgia, serif; }
+.card cite { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 20px; color: #716D64; font: 400 13px/20px Manrope, Inter, system-ui, sans-serif; font-style: normal; }
+.sparkle { display: block; width: 12px; height: 12px; flex: 0 0 auto; color: #9A8C69; }
+.navigation { position: absolute; z-index: 1; top: 50%; display: grid; width: 40px; height: 40px; padding: 0; border: 1px solid #9A8C69; border-radius: 50%; background: #FAF8F2; color: #786B4D; place-items: center; font: 400 20px/1 'Cormorant Garamond', Georgia, serif; cursor: pointer; transform: translateY(-50%); transition: background-color 160ms ease-out, color 160ms ease-out; }
+.previous { left: -48px; }
+.next { right: -48px; }
+.navigation:hover { background: rgba(154, 140, 105, .08); color: #40382D; }
+.navigation:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
+.controls { display: flex; justify-content: center; margin-top: 18px; }
+.indicator { color: #786B4D; font: 400 13px/20px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; }
+
+@media (max-width: 1023px) {
+  .track { grid-auto-columns: minmax(300px, calc((100% - 24px) / 1.75)); }
+}
+
+@media (max-width: 767px) {
+  .viewport { margin: 0 34px; }
+  .track { grid-auto-columns: 100%; gap: 16px; }
+  .previous { left: -34px; }
+  .next { right: -34px; }
+  .card { min-height: 0; padding: 24px; }
+  .card blockquote { font-size: 22px; line-height: 29px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { scroll-behavior: auto; }
+  .navigation { transition-duration: 0ms; }
+}

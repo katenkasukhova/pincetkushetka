@@ -9,6 +9,6 @@
 | `masters.json` | `id`, `name`, `specialization`, `keyServices`, `shortBio`, `photo`, `bookingUrl` |
 | `reviews.json` | `id`, `author`, `text`, `source`, `publishedAt` |
 | `faq.json` | `id`, `question`, `answer` |
-| `contacts.json` | `address`, `landmarkOrMetro`, `workingHours`, `phone`, `socials`, `mapUrl`, `directionsUrl`, `bookingUrl` |
+| `contacts.json` | `address`, `landmarkOrMetro`, `workingHours`, `phone`, `telegramUrl`, `maxUrl`, `mapUrl`, `directionsUrl`, `bookingUrl` |
 
 Перед заполнением все фактические значения должны быть утверждены владельцем проекта и сверены с `docs/CONTENT.md`.
