@@ -1,15 +1,25 @@
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.filter { min-height: 44px; padding: 10px 20px; border: 1px solid #9A8C69; border-radius: 24px; background: transparent; color: #65593E; font: 400 15px/22px Manrope, Inter, system-ui, sans-serif; cursor: pointer; }
+.filter[aria-pressed="true"] { background: #786B4D; border-color: #786B4D; color: #FAF8F2; }
+.filter:hover { background: #EEE9DE; }
+.filter[aria-pressed="true"]:hover { background: #65593E; }
+.resultCount { margin: 16px 0 24px; text-align: center; color: #716D64; font-size: 15px; line-height: 22px; }
+.cardServices { display: grid; gap: 6px; margin: 18px 0 22px; padding: 0; list-style: none; color: #514B41; font: 400 15px/22px Manrope, Inter, system-ui, sans-serif; }
+.cardBooking { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; margin-top: auto; padding: 10px 16px; border-radius: 24px; background: #786B4D; color: #FAF8F2; font: 400 15px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.cardBooking:hover { background: #65593E; }
+.filter:focus-visible, .cardBooking:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
 .masters { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); align-items: stretch; column-gap: var(--grid-gap); row-gap: 24px; }
 .master { display: flex; grid-column: span 3; min-width: 0; padding: 28px 20px; border: 1px solid #9A8C69; border-radius: 20px; background: transparent; text-align: center; }
 .masterContent { display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; width: 100%; }
 .masterPhoto { position: relative; width: 116px; height: 116px; flex: 0 0 auto; overflow: hidden; border-radius: 50%; }
 .masterPhoto img, .dialogPhoto img { object-fit: cover; }
-.masterInfo { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; padding-top: 16px; }
+.masterInfo { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; width: 100%; padding-top: 16px; }
 .nameRow { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
 .nameSparkle { display: block; flex: 0 0 auto; width: 9px; height: 9px; transform: scale(.75); transform-origin: center; }
 .masterInfo h3, .dialogContent h3 { margin: 0; font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 400; }
 .masterInfo h3 { color: #40382D; font-size: 30px; line-height: 32px; }
-.specialization { margin: 4px 0 0; color: #716D64; font-size: 13px; line-height: 16px; }
-.detailsLabel { align-self: center; margin-top: 14px; padding: 0; border: 0; background: transparent; color: #786B4D; font: 400 13px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.specialization { margin: 4px 0 0; color: #716D64; font-size: 15px; line-height: 22px; }
+.detailsLabel { align-self: center; margin-top: 14px; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: #786B4D; font: 400 15px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
 .detailsLabel:hover { color: #9A8C69; }
 .detailsLabel:focus-visible, .closeButton:focus-visible, .dialogBooking:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
 
@@ -18,14 +28,14 @@
 .closeButton { position: absolute; top: 16px; right: 16px; display: grid; width: 36px; height: 36px; padding: 0; border: 0; background: transparent; color: #302E2B; place-items: center; font: 400 30px/1 Georgia, serif; cursor: pointer; }
 .dialogPhoto { position: relative; align-self: start; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; }
 .dialogContent { min-width: 0; padding-right: 28px; }
-.dialogRole { margin: 0 0 12px; color: #786B4D; font: 600 12px/16px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.dialogRole { margin: 0 0 12px; color: #786B4D; font: 600 15px/22px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .dialogContent h3 { font-size: 42px; line-height: 44px; }
-.servicesLabel { margin: 28px 0 10px; color: #716D64; font: 600 12px/16px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.servicesLabel { margin: 28px 0 10px; color: #716D64; font: 600 15px/22px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .dialogContent ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .dialogContent li { padding-left: 16px; line-height: 24px; }
 .dialogContent li::before { display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px -16px; background: #9A8C69; content: ''; transform: rotate(45deg); }
-.dialogBooking { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 28px; padding: 0 16px; border-radius: 20px; background: #9A8C69; color: #FAF8F2; font: 400 14px/18px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
-.dialogBooking:hover { background: #887B5D; }
+.dialogBooking { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 28px; padding: 0 16px; border-radius: 20px; background: #786B4D; color: #FAF8F2; font: 400 15px/22px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.dialogBooking:hover { background: #65593E; }
 
 @media (max-width: 1023px) {
   .master { grid-column: span 6; }
@@ -41,6 +51,6 @@
   .dialogContent { padding-right: 24px; }
   .dialogContent h3 { font-size: 34px; line-height: 38px; }
   .servicesLabel { margin-top: 20px; }
-  .dialogContent li { font-size: 14px; line-height: 21px; }
+  .dialogContent li { font-size: 15px; line-height: 22px; }
   .dialogBooking { width: 100%; margin-top: 20px; }
 }

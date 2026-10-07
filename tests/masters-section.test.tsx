@@ -25,7 +25,7 @@ describe('MastersSection', () => {
     expect(styles).toMatch(/\.masterPhoto\s*\{[^}]*width:\s*116px[^}]*height:\s*116px[^}]*border-radius:\s*50%/s);
   });
 
-  it('sorts cards by name and keeps services and booking only in the details dialog', () => {
+  it('sorts cards by name and shows confirmed services and personal booking in cards', () => {
     render(<MastersSection masters={content.masters} />);
 
     const triggers = screen.getAllByRole('button', { name: /Подробнее о/i });
@@ -36,9 +36,32 @@ describe('MastersSection', () => {
       const card = trigger.closest('article');
       const master = orderedMasters[index];
       expect(card).not.toBeNull();
-      expect(within(card as HTMLElement).queryByText(master.keyServices[0])).toBeNull();
-      expect(within(card as HTMLElement).queryByRole('link', { name: 'Записаться →' })).toBeNull();
+      expect(within(card as HTMLElement).getByText(master.keyServices[0])).not.toBeNull();
+      expect(within(card as HTMLElement).getByRole('link', { name: 'Записаться' }).getAttribute('href')).toBe(master.bookingUrl);
     }
+  });
+
+  it('filters confirmed services, supports multiple directions and restores all masters', () => {
+    render(<MastersSection masters={content.masters} />);
+    const names = () => screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+    const filters = [
+      ['Брови', ['Дарья', 'Елена', 'Кира']],
+      ['Ресницы', ['Ани', 'Ассель', 'Ирина', 'Ксения']],
+      ['Макияж', ['Дарья']],
+      ['Перманент', ['Кира']],
+    ] as const;
+
+    for (const [label, expected] of filters) {
+      const button = screen.getByRole('button', { name: label, exact: true });
+      fireEvent.click(button);
+      expect(button.getAttribute('aria-pressed')).toBe('true');
+      expect(screen.getByRole('button', { name: 'Все', exact: true }).getAttribute('aria-pressed')).toBe('false');
+      expect(names()).toEqual(expected);
+    }
+
+    fireEvent.click(screen.getByRole('button', { name: 'Все', exact: true }));
+    expect(names()).toEqual(orderedNames);
+    expect(screen.getByRole('button', { name: 'Перманент', exact: true }).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('uses Russian specializations in cards without changing the confirmed master data', () => {

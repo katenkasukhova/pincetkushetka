@@ -23,11 +23,7 @@ export function ContactLinks({ phone, telegramUrl, maxUrl }: ContactLinksProps) 
 
   return <div className={styles.links} aria-label="Способы связи">
     <a className={styles.link} href={phoneUrl} aria-label="Позвонить"><PhoneIcon /></a>
-    {telegramUrl
-      ? <a className={styles.link} href={telegramUrl} aria-label="Написать в Telegram"><TelegramIcon /></a>
-      : <span className={`${styles.link} ${styles.unavailable}`} aria-label="Telegram: ссылка уточняется"><TelegramIcon /></span>}
-    {maxUrl
-      ? <a className={styles.link} href={maxUrl} aria-label="Написать в Max"><MaxIcon /></a>
-      : <span className={`${styles.link} ${styles.unavailable}`} aria-label="Max: ссылка уточняется"><MaxIcon /></span>}
+    {telegramUrl && <a className={styles.link} href={telegramUrl} aria-label="Написать в Telegram"><TelegramIcon /></a>}
+    {maxUrl && <a className={styles.link} href={maxUrl} aria-label="Написать в Max"><MaxIcon /></a>}
   </div>;
 }

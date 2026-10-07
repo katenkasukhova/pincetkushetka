@@ -24,14 +24,29 @@ const specializationLabels: Record<string, string> = {
 
 const getSpecializationLabel = (specialization: string) => specializationLabels[specialization] ?? specialization;
 
+const directions = ['Все', 'Брови', 'Ресницы', 'Макияж', 'Перманент'] as const;
+type Direction = (typeof directions)[number];
+
+function matchesDirection(master: Master, direction: Direction) {
+  if (direction === 'Все') return true;
+  return master.keyServices.some((service) => {
+    const name = service.toLocaleLowerCase('ru');
+    if (direction === 'Брови') return name.includes('бров');
+    if (direction === 'Ресницы') return /ресниц|наращивание|маскара/.test(name);
+    if (direction === 'Перманент') return name.includes('перманент');
+    return name.includes('макияж') && !name.includes('перманент');
+  });
+}
+
 export function MastersSection({ masters }: { masters: Master[] }) {
+  const [direction, setDirection] = useState<Direction>('Все');
   const [selectedMaster, setSelectedMaster] = useState<Master | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement>(null);
 
   const closeModal = () => setSelectedMaster(null);
-  const orderedMasters = [...masters].sort((left, right) => left.name.localeCompare(right.name, 'ru'));
+  const orderedMasters = masters.filter((master) => matchesDirection(master, direction)).sort((left, right) => left.name.localeCompare(right.name, 'ru'));
 
   const openMaster = (master: Master, trigger: HTMLButtonElement) => {
     lastTriggerRef.current = trigger;
@@ -74,7 +89,14 @@ export function MastersSection({ masters }: { masters: Master[] }) {
   }, [selectedMaster]);
 
   return (
-    <div className={styles.masters}>
+    <div>
+      <div className={styles.filters} role="group" aria-label="Направление услуг мастера">
+        {directions.map((item) => (
+          <button key={item} type="button" className={styles.filter} aria-pressed={direction === item} onClick={() => setDirection(item)}>{item}</button>
+        ))}
+      </div>
+      <p className={styles.resultCount} role="status">Мастеров: {orderedMasters.length}</p>
+      <div className={styles.masters}>
       {orderedMasters.map((master) => (
         <article className={styles.master} key={master.id}>
           <div className={styles.masterContent}>
@@ -84,11 +106,17 @@ export function MastersSection({ masters }: { masters: Master[] }) {
             <div className={styles.masterInfo}>
               <div className={styles.nameRow}><span className={styles.nameSparkle}><Sparkle /></span><h3>{master.name}</h3></div>
               <p className={styles.specialization}>{getSpecializationLabel(master.specialization)}</p>
+              <ul className={styles.cardServices} aria-label="Основные услуги">
+                {master.keyServices.slice(0, 3).map((service) => <li key={service}>{service}</li>)}
+              </ul>
+              <a className={styles.cardBooking} href={master.bookingUrl}>Записаться</a>
               <button className={styles.detailsLabel} type="button" aria-label={`Подробнее о ${master.name}`} onClick={(event) => openMaster(master, event.currentTarget)}>Подробнее</button>
             </div>
           </div>
         </article>
       ))}
+
+      </div>
 
       {selectedMaster && (
         <div className={styles.overlay} onMouseDown={(event) => event.target === event.currentTarget && closeModal()}>

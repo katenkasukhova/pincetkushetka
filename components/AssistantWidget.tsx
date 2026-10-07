@@ -151,7 +151,7 @@ export function AssistantWidget({ phone }: AssistantWidgetProps) {
           <button ref={closeRef} className={styles.close} type="button" aria-label="Закрыть помощника" onClick={() => setIsOpen(false)}>×</button>
         </header>
         <div className={styles.channels} aria-label="Другие способы связи">
-          <span>Помощник</span><a href={telegramUrl}>Telegram</a><a href={phoneHref(phone)}>Телефон</a><span aria-label="Max: ссылка уточняется" aria-disabled="true">Max</span>
+          <span>Помощник</span><a href={telegramUrl}>Telegram</a><a href={phoneHref(phone)}>Телефон</a>
         </div>
         <div className={styles.messages} aria-live="polite">
           {messages.map((message, index) => <div className={message.role === 'user' ? styles.userMessage : styles.assistantMessage} key={`${message.role}-${index}`}>

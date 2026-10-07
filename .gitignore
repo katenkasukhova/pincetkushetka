@@ -1,24 +1,2 @@
-# Dependencies and build output
 node_modules/
 .next/
-out/
-coverage/
-.turbo/
-
-# Local configuration and secrets
-.env
-.env.*
-!.env.example
-
-# Local editor, system and temporary files
-.DS_Store
-*.log
-*.tsbuildinfo
-.idea/
-.vscode/
-*.tmp
-*.swp
-Снимок экрана*.png
-
-# Deployment and local tooling
-.vercel/
