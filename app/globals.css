@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;600&display=swap');
-:root { --container-max: 1200px; --page-gutter: 32px; --grid-columns: 12; --grid-gap: 20px; }
-*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:#FAF8F2;color:#302E2B;font-family:Manrope,Inter,system-ui,sans-serif} a{color:#786B4D;text-decoration-thickness:1px;text-underline-offset:3px} button{font:inherit} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #786B4D;outline-offset:3px}
+:root { --container-max: 1200px; --page-gutter: 32px; --grid-columns: 12; --grid-gap: 24px; --surface-base: #FAF8F2; --surface-soft: #F1EDE4; --surface-muted: #E4DDD0; --text-primary: #302E2B; --text-secondary: #716D64; --accent: #9A8C69; --accent-strong: #786B4D; --line: #D7D0C1; }
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--surface-base);color:var(--text-primary);font-family:Manrope,Inter,system-ui,sans-serif} a{color:var(--accent-strong);text-decoration-thickness:1px;text-underline-offset:4px} button{font:inherit} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
 @media (max-width: 1023px) { :root { --page-gutter: 24px; } }
 @media (max-width: 767px) { :root { --page-gutter: 20px; --grid-columns: 4; } }

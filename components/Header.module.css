@@ -19,25 +19,25 @@
 .desktopNav a { color: #302E2B; font: 400 15px/21px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
 .desktopNav a:hover { color: #786B4D; }
 .desktopNav a:focus-visible, .brand:focus-visible, .booking:focus-visible, .menuButton:focus-visible, .mobileNav a:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
-.booking { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-left: 8px; padding: 0 16px; border-radius: 20px; background: #786B4D; color: #FAF8F2; font: 400 15px/21px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
-.booking:hover { background: #65593E; }
-.menuButton { display: none; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 0; background: transparent; color: #302E2B; cursor: pointer; }
+.booking { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-left: 8px; padding: 0 16px; border-radius: 20px; background: #302E2B; color: #FAF8F2; font: 400 15px/21px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.booking:hover { background: #40382D; }
+.menuButton { display: none; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 44px; height: 44px; margin-left: auto; border: 0; border-radius: 20px; background: transparent; color: #302E2B; cursor: pointer; }
 .menuButton span { display: block; width: 20px; border-top: 1px solid currentColor; }
 .mobileNav { display: none; }
 
 @media (max-width: 1099px) {
   .header { min-height: 64px; }
-  .inner { min-height: 64px; padding: 0 var(--page-gutter); }
-  .brand { flex-basis: 220px; width: 220px; }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0; min-height: 64px; padding: 0 var(--page-gutter); }
+  .brand { align-items: center; flex-basis: auto; width: auto; }
   .brandTitle { font-size: 25px; line-height: 28px; }
   .brandSubtitle { gap: 5px; margin-top: 1px; font-size: 9px; line-height: 12px; }
   .brandSubtitle i { width: 20px; }
   .desktopNav, .booking { display: none; }
-  .menuButton { display: inline-flex; }
+  .menuButton { display: inline-flex; justify-self: end; }
   .mobileNav { display: grid; gap: 4px; padding: 12px var(--page-gutter) 20px; border-top: 1px solid #D7D0C1; background: #FAF8F2; }
   .mobileNav a { display: flex; align-items: center; min-height: 44px; color: #302E2B; font: 400 18px/25px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
   .mobileNav a:hover { color: #786B4D; }
-  .mobileNav .mobileBooking { justify-content: center; margin-top: 8px; border: 1px solid #9A8C69; border-radius: 20px; background: #786B4D; color: #FAF8F2; }
+  .mobileNav .mobileBooking { justify-content: center; margin-top: 8px; border: 0; border-radius: 20px; background: #302E2B; color: #FAF8F2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -18,11 +18,11 @@ describe('MastersSection', () => {
     expect(screen.getAllByRole('button', { name: /Подробнее о/i })).toHaveLength(8);
   });
 
-  it('uses light centered cards with round master photos', () => {
+  it('uses an editorial layout with portrait photographs', () => {
     const styles = readFileSync(resolve(process.cwd(), 'components/MastersSection.module.css'), 'utf8');
 
-    expect(styles).toMatch(/\.master\s*\{[^}]*border:\s*1px solid #9A8C69[^}]*border-radius:\s*20px/s);
-    expect(styles).toMatch(/\.masterPhoto\s*\{[^}]*width:\s*116px[^}]*height:\s*116px[^}]*border-radius:\s*50%/s);
+    expect(styles).toMatch(/\.master\s*\{[^}]*border:\s*0/s);
+    expect(styles).toMatch(/\.masterPhoto\s*\{[^}]*aspect-ratio:\s*4 \/ 5[^}]*border-radius:\s*20px/s);
   });
 
   it('sorts cards by name and shows confirmed services and personal booking in cards', () => {
