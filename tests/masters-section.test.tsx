@@ -52,16 +52,16 @@ describe('MastersSection', () => {
     ] as const;
 
     for (const [label, expected] of filters) {
-      const button = screen.getByRole('button', { name: label, exact: true });
+      const button = screen.getByRole('button', { name: new RegExp(`^${label}$`) });
       fireEvent.click(button);
       expect(button.getAttribute('aria-pressed')).toBe('true');
-      expect(screen.getByRole('button', { name: 'Все', exact: true }).getAttribute('aria-pressed')).toBe('false');
+      expect(screen.getByRole('button', { name: /^Все$/ }).getAttribute('aria-pressed')).toBe('false');
       expect(names()).toEqual(expected);
     }
 
-    fireEvent.click(screen.getByRole('button', { name: 'Все', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Все$/ }));
     expect(names()).toEqual(orderedNames);
-    expect(screen.getByRole('button', { name: 'Перманент', exact: true }).getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('button', { name: /^Перманент$/ }).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('uses Russian specializations in cards without changing the confirmed master data', () => {
