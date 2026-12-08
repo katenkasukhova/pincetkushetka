@@ -13,10 +13,12 @@
 .brand { display: flex; align-self: stretch; align-items: flex-start; justify-content: center; flex: 0 0 260px; flex-direction: column; width: 260px; color: #302E2B; line-height: 1; text-decoration: none; }
 .brandTitle { font: 400 30px/33px 'Cormorant Garamond', Georgia, 'Times New Roman', serif; letter-spacing: .01em; white-space: nowrap; }
 .brandTitle span { color: #786B4D; }
-.brandSubtitle { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 2px; color: #716D64; font: 400 10px/14px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: lowercase; white-space: nowrap; }
-.brandSubtitle i { width: 28px; border-top: 1px solid #D7D0C1; }
+.brandSubtitle { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 2px; color: #716D64; font: 400 10px/14px Manrope, Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: lowercase; white-space: nowrap; animation: subtitle-reveal 480ms ease-out both; }
+.brandSubtitle i { width: 28px; border-top: 1px solid #D7D0C1; animation: line-reveal 420ms ease-out both; }
 .desktopNav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-left: auto; }
-.desktopNav a { color: #302E2B; font: 400 15px/21px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.desktopNav a { position: relative; color: #302E2B; font: 400 15px/21px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
+.desktopNav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: #786B4D; content: ''; transform: scaleX(0); transform-origin: left; transition: transform 160ms ease-out; }
+.desktopNav a:hover::after, .desktopNav a:focus-visible::after { transform: scaleX(1); }
 .desktopNav a:hover { color: #786B4D; }
 .desktopNav a:focus-visible, .brand:focus-visible, .booking:focus-visible, .menuButton:focus-visible, .mobileNav a:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
 .booking { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-left: 8px; padding: 0 16px; border-radius: 20px; background: #302E2B; color: #FAF8F2; font: 400 15px/21px Manrope, Inter, system-ui, sans-serif; text-decoration: none; }
@@ -42,4 +44,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .header { transition-duration: 0ms; }
+  .brandSubtitle, .brandSubtitle i { animation: none; }
+  .desktopNav a::after { transition-duration: 0ms; }
 }
+
+@keyframes subtitle-reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes line-reveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
