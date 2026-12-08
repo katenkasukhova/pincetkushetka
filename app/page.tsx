@@ -34,7 +34,6 @@ export default function Home() {
     <Header bookingUrl={bookingUrl} />
     <section className={styles.hero}>
       <div className={styles.heroCopy}><h1>Брови. Ресницы. Отдых.</h1><p className={styles.lead}>Студия эстетики в Москве, на 8-й улице Соколиной Горы.</p><div className={styles.heroActions}><a className={styles.primary} href={bookingUrl}>Записаться онлайн</a><a className={styles.secondary} href="#prices">Услуги и цены</a></div></div>
-      <span className={styles.heroBridge} aria-hidden="true"><i /></span>
       <Image className={styles.heroArt} src="/images/hero-woman-brow-contour.png" alt="Тонкий графический абрис девушки с рукой у брови" width={1024} height={1536} priority sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 42vw, 500px" />
     </section>
     <Section id="promotions" title="Акции"><div className={styles.promos}>{content.promotions.map((promotion, index) => <article className={styles.promotion} key={promotion.id}><span className={styles.promoLabel}>Акция</span><div className={styles.discountRow}><b className={styles.discount}>{promotion.benefit}</b><span className={styles.promoSparkles}>{Array.from({ length: [3, 1, 2][index] }).map((_, sparkleIndex) => <Sparkle key={sparkleIndex} />)}</span></div><h3>{promotion.title}</h3><p>{promotion.condition}</p><div className={styles.promoDivider}><DecorativeDivider /></div><a href={promotion.bookingUrl}>Записаться</a></article>)}</div></Section>

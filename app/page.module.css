@@ -43,9 +43,6 @@
   border-radius: 20px;
   object-fit: contain;
 }
-.heroBridge { position: relative; z-index: 0; grid-column: 8 / span 1; align-self: center; justify-self: center; display: grid; width: 1px; height: 164px; margin-top: 40px; background: #D7D0C1; place-items: center; }
-.heroBridge i { position: relative; display: block; width: 10px; height: 10px; border: 1px solid #9A8C69; background: #FAF8F2; transform: rotate(45deg); }
-.heroBridge i::after { position: absolute; top: -6px; left: 50%; width: 1px; height: 20px; background: #D7D0C1; content: ''; transform: translateX(-50%) rotate(-45deg); }
 
 .rule { display: flex; align-items: center; gap: 12px; width: min(260px, 100%); margin-bottom: 24px; }
 .rule::before { width: 8px; height: 8px; content: ''; flex: 0 0 auto; background: #9A8C69; transform: rotate(45deg); }
@@ -185,7 +182,6 @@
   .section h2, .assistant h2, .finalCta h2 { font-size: 44px; line-height: 48px; }
   .heroCopy { grid-column: 1 / span 5; align-self: start; }
   .heroArt { grid-column: 7 / -1; width: min(108%, 360px); max-height: 454px; }
-  .heroBridge { grid-column: 6 / span 1; height: 126px; }
   .promos { row-gap: 28px; }
   .promotion { grid-column: span 6; }
   .factsLayout > .facts { grid-column: 1 / span 6; }
@@ -201,7 +197,6 @@
   .heroCopy, .heroArt { grid-column: 1 / -1; }
   .hero h1 { font-size: 44px; line-height: 1; }
   .heroArt { width: min(100%, 220px); max-height: 300px; margin: 16px auto 0; }
-  .heroBridge { display: none; }
   .section h2, .assistant h2, .finalCta h2 { margin-bottom: 24px; font-size: 36px; line-height: 42px; }
   .heroActions { display: grid; gap: 16px; }
   .secondary { width: fit-content; }
