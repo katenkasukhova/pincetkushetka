@@ -135,7 +135,7 @@
 .facts article:last-child { padding-bottom: 0; border-bottom: 0; }
 .facts h3 { font-size: 30px; line-height: 34px; }
 .facts p { max-width: 460px; margin: 10px 0 0; color: #716D64; font-size: 16px; line-height: 26px; }
-.salonPhoto { grid-column: 8 / -1; margin: 0; }
+.salonPhoto { grid-column: 8 / -1; width: 80%; margin: 0; }
 .salonPhoto img { display: block; width: 100%; height: auto; border-radius: 20px; }
 .salonPhoto figcaption, .entrancePhoto figcaption { margin-top: 12px; color: #716D64; font-size: 15px; line-height: 22px; }
 
