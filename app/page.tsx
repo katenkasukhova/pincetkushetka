@@ -23,7 +23,7 @@ const facts = [
   { title: 'У каждого мастера своя специализация', text: 'Брови, ресницы, макияж, перманент. Выбирайте специалиста по нужной вам процедуре и знакомьтесь с его работами.' },
 ];
 const addressMapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(content.contacts.address)}`;
-function Section({ id, title, children, accent = false }: { id?: string; title: string; children: ReactNode; accent?: boolean }) {
+function Section({ id, title, children, accent = false }: { id?: string; title: ReactNode; children: ReactNode; accent?: boolean }) {
   return <section id={id} className={styles.section}>{accent && <div className={styles.rule} aria-hidden="true"><span /></div>}<h2>{title}</h2>{children}</section>;
 }
 
@@ -38,7 +38,7 @@ export default function Home() {
     <Section id="promotions" title="Акции"><div className={styles.promos}>{content.promotions.map((promotion, index) => <article className={styles.promotion} key={promotion.id}><span className={styles.promoLabel}>Акция</span><div className={styles.discountRow}><b className={styles.discount}>{promotion.benefit}</b><span className={styles.promoSparkles}>{Array.from({ length: [3, 1, 2][index] }).map((_, sparkleIndex) => <Sparkle key={sparkleIndex} />)}</span></div><h3>{promotion.title}</h3><p>{promotion.condition}</p><div className={styles.promoDivider}><DecorativeDivider /></div><a href={promotion.bookingUrl}>Записаться</a></article>)}</div></Section>
     <Section id="prices" title="Услуги и цены"><PriceCards categories={priceCategories} bookingUrl={fullPriceUrl} /></Section>
     <Section id="works" title="Наши работы"><WorksGallery works={works} /></Section>
-    <Section id="masters" title="Познакомьтесь с нашими мастерами"><MastersSection masters={content.masters} /></Section>
+    <Section id="masters" title={<>Познакомьтесь<br />с нашими мастерами</>}><MastersSection masters={content.masters} /></Section>
     <Section id="reviews" title="Отзывы"><ReviewsCarousel reviews={content.reviews} /></Section>
     <Section id="why-us" title="Красота без суеты">
       <div className={styles.factsLayout}>
