@@ -10,7 +10,7 @@ export function PriceCards({ categories, bookingUrl }: { categories: readonly Pr
         <div className={styles.rows}>
           {category.services.slice(0, 3).map(([service, price]) => <p key={service}><span>{service}</span><b>{price}</b></p>)}
         </div>
-        <div className={styles.footer}><span className={styles.divider} aria-hidden="true" /><a href={bookingUrl}>Все услуги и цены в DIKIDI</a></div>
+        <div className={styles.footer}><span className={styles.divider} aria-hidden="true" /><a href={bookingUrl}>Смотреть полный прайс</a></div>
       </article>
     ))}
   </div>;
