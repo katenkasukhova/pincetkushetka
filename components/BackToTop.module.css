@@ -1,0 +1,11 @@
+.button { position: fixed; right: 24px; bottom: 84px; z-index: 30; display: inline-grid; width: 48px; height: 48px; place-items: center; border-radius: 20px; background: #786B4D; color: #FAF8F2; font: 400 28px/1 Manrope, Inter, system-ui, sans-serif; text-decoration: none; transition: background-color 160ms ease-out; }
+.button:hover { background: #40382D; }
+.button:focus-visible { outline: 2px solid #786B4D; outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .button { right: 16px; bottom: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition-duration: 0ms; }
+}

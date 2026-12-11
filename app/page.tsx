@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { AssistantWidget } from '../components/AssistantWidget';
+import { BackToTop } from '../components/BackToTop';
 import { ContactLinks } from '../components/ContactLinks';
 import { DecorativeDivider } from '../components/DecorativeDivider';
 import { Header } from '../components/Header';
@@ -71,7 +72,8 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <footer className={styles.footer}>Пинцет &amp; Кушетка · <a href={bookingUrl}>DIKIDI</a></footer>
+    <footer className={styles.footer}>Пинцет &amp; Кушетка</footer>
+    <BackToTop />
     <AssistantWidget phone={content.contacts.phone} />
   </main>;
 }

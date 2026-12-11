@@ -161,7 +161,7 @@
 .finalCtaLayout { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; }
 .finalCtaCopy { grid-column: 2 / -2; max-width: none; padding: 38px; border: 1px solid #D7D0C1; border-radius: 20px; background: #FAF8F2; text-align: center; }
 .finalCtaCopy p { margin: 0; color: #40382D; font: 400 18px/28px Manrope, Inter, system-ui, sans-serif; }
-.finalCtaCopy .primary { width: 100%; margin-top: 26px; }
+.finalCtaCopy .primary { width: fit-content; margin-top: 26px; }
 .finalCtaCopy p + .primary + p { margin-top: 20px; color: #716D64; font-size: 13px; line-height: 20px; }
 .finalCtaLayout > form { grid-column: 7 / -1; justify-self: end; width: 100%; }
 .contactsLayout { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); align-items: start; gap: 32px var(--grid-gap); }
