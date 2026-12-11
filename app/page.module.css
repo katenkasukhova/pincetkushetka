@@ -156,7 +156,6 @@
 .faq > details p { max-width: 680px; line-height: 26px; }
 
 .finalCta { position: relative; max-width: none; padding: 72px max(var(--page-gutter), calc((100% - var(--container-max)) / 2 + var(--page-gutter))); text-align: left; background: #F1EDE4; }
-.finalCta::before { display: block; width: 56px; margin-bottom: 24px; border-top: 1px solid #9A8C69; content: ''; }
 .finalCta h2 { max-width: none; margin-bottom: 24px; text-align: center; }
 .finalCtaLayout { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; }
 .finalCtaCopy { grid-column: 2 / -2; max-width: none; padding: 38px; border: 1px solid #D7D0C1; border-radius: 20px; background: #FAF8F2; text-align: center; }
